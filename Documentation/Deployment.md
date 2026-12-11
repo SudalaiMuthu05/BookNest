@@ -25,6 +25,9 @@ Use a hosting target that can run a .NET 11 executable, connect to SQL Server an
    | `RabbitMq__Enabled=true` | API | Activates the outbox publisher |
    | `RabbitMq__Uri` | API, worker | Secure broker URI |
    | `Groq__ApiKey`, `Groq__Model` | API | Optional AI recommendations |
+   | `Email__From`, `Email__Password` | API | Optional SMTP sender credentials |
+   | `Email__Host`, `Email__Port` | API | Optional SMTP server; defaults to `smtp.gmail.com:587` |
+   | `Razorpay__KeyId`, `Razorpay__KeySecret` | API | Optional fine-payment checkout credentials |
    | `Twilio__AccountSid`, `Twilio__AuthToken` | Worker | Provider credentials |
    | `Twilio__From` or `Twilio__MessagingServiceSid` | Worker | SMS sender |
 

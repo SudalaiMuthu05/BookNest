@@ -75,6 +75,19 @@ dotnet user-secrets set "Twilio:From" "<E164_SENDER>" --project BookNest.Notific
 
 You may configure `Twilio:MessagingServiceSid` instead of `Twilio:From`. Restart the worker. **Accepted by Twilio** records acceptance and the provider SID. Use Twilio's logs to verify handset delivery. If a worker loses its SQL connection after Twilio accepts a request but before the acceptance is saved, a retry can send another SMS.
 
+### Email and fine payments (optional)
+
+For local development, store SMTP and Razorpay credentials in API User Secrets, not in `appsettings*.json`, `.env` files, or source code:
+
+```powershell
+dotnet user-secrets set "Email:From" "<SENDER_EMAIL>" --project BookNest.API
+dotnet user-secrets set "Email:Password" "<SMTP_PASSWORD>" --project BookNest.API
+dotnet user-secrets set "Razorpay:KeyId" "<RAZORPAY_KEY_ID>" --project BookNest.API
+dotnet user-secrets set "Razorpay:KeySecret" "<RAZORPAY_KEY_SECRET>" --project BookNest.API
+```
+
+Email host and port default to `smtp.gmail.com` and `587`. Email is skipped when SMTP credentials are absent; payment checkout remains unavailable until Razorpay credentials are configured. Use test-mode Razorpay credentials for local testing.
+
 ### Swagger and tests
 
 In Swagger, expand `POST /api/auth/login` → **Try it out** and send `{"username":"admin","password":"BookNest!2026"}`. Copy the response's `token` into the **Authorize** dialog. Enter the token alone. Try `GET /api/admin/dashboard` and then repeat with a student token to see authorization enforcement.

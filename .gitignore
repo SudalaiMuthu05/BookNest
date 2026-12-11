@@ -2,6 +2,15 @@
 **/bin/
 **/obj/
 **/TestResults/
+**/coverage/
+**/publish/
 *.user
 *.suo
 .env
+.env.*
+!.env.example
+**/secrets*.json
+**/*.local.json
+*.pfx
+*.key
+*.pem

@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Database-ERD">
+    <mxGraphModel dx="1000" dy="780" grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="850">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n0" value="AspNetUsers" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="40" y="45" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="Admins" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="270" y="45" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Students" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="270" y="135" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Teachers" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="270" y="225" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Books" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="40" y="365" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Transactions" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="500" y="135" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="BorrowRequests" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="500" y="245" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="ReturnRequests" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="730" y="135" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="OutboxEvents" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="730" y="245" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="NotificationLogs" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf0ff;strokeColor=#2255d0;fontColor=#15213a;">
+          <mxGeometry x="730" y="365" width="170" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="1 : 0..1" edge="1" parent="1" source="n0" target="n1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="1 : 0..1" edge="1" parent="1" source="n0" target="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="1 : 0..1" edge="1" parent="1" source="n0" target="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="1 : many" edge="1" parent="1" source="n0" target="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="1 : many" edge="1" parent="1" source="n4" target="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="1 : many" edge="1" parent="1" source="n4" target="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="0..1 : 0..1" edge="1" parent="1" source="n6" target="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="1 : 0..1" edge="1" parent="1" source="n5" target="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="1 : many" edge="1" parent="1" source="n5" target="n8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="1 : 0..1" edge="1" parent="1" source="n8" target="n9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;html=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

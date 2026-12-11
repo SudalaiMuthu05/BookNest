@@ -1,0 +1,26 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Sign in";
+}
+<main class="login" id="main">
+    <section class="login-brand">
+        <div class="brand"><span class="mark" aria-hidden="true">B</span> BookNest</div>
+        <div class="spines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h1>Smarter Libraries.<br>Better Learning.</h1>
+        <p>Your college library, from first search to final return.</p>
+    </section>
+    <section class="login-panel">
+        <form method="post" action="/login">
+            @Html.AntiForgeryToken()
+            <h2>Sign in to BookNest</h2>
+            <p>Use your library account to continue.</p>
+            <div asp-validation-summary="All" class="validation" role="alert"></div>
+            <label for="username">Username</label>
+            <input name="username" id="username" required maxlength="100" autocomplete="username">
+            <label for="password">Password</label>
+            <div class="inline"><input name="password" id="password" type="password" required maxlength="128" autocomplete="current-password">
+            <button class="secondary" type="button" id="show-password" aria-pressed="false">Show</button></div>
+            <button type="submit">Sign in</button>
+        </form>
+    </section>
+</main>

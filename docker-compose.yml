@@ -1,0 +1,13 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${BOOKNEST_RABBIT_USER:?Set BOOKNEST_RABBIT_USER in .env}
+      RABBITMQ_DEFAULT_PASS: ${BOOKNEST_RABBIT_PASSWORD:?Set BOOKNEST_RABBIT_PASSWORD in .env}
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+volumes:
+  rabbit-data:

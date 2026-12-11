@@ -1,0 +1,38 @@
+@using System.Security.Claims
+@{
+    Layout = "_Layout";
+    var role = User.FindFirstValue(ClaimTypes.Role);
+    ViewData["Title"] = role + " workspace";
+}
+<div class="shell" data-role="@role">
+    <aside id="sidebar">
+        <a href="/" class="brand"><span class="mark" aria-hidden="true">B</span> BookNest</a>
+        <p class="sidebar-role">@(role == "Teacher" ? "Faculty" : role == "Admin" ? "Administration" : "Student") workspace</p>
+        <nav aria-label="Library navigation" id="links"></nav>
+    </aside>
+    <div class="surface">
+        <header class="topbar">
+            <button id="menu" class="secondary" aria-expanded="true" aria-controls="sidebar" type="button">Menu</button>
+            <form id="global-search"><label class="sr-only" for="global-query">Search the catalogue</label>
+                <input id="global-query" placeholder="Search the catalogue" type="search"></form>
+            <button id="theme" class="secondary" type="button">Theme</button>
+            <button id="notifications" class="secondary" type="button">Notifications</button>
+            <details><summary>@User.Identity?.Name</summary>
+                <form action="/logout" method="post">@Html.AntiForgeryToken()<button type="submit">Sign out</button></form>
+            </details>
+        </header>
+        <main id="main" tabindex="-1">
+            <p class="breadcrumb">BookNest <span aria-hidden="true">/</span> <span id="section">Dashboard</span></p>
+            <div id="view" aria-live="polite"></div>
+        </main>
+        <footer>BookNest College Library</footer>
+    </div>
+</div>
+<dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form"><h2 id="editor-title"></h2><div id="fields"></div>
+        <p id="form-error" role="alert"></p>
+        <div class="actions"><button id="close-dialog" type="button" class="secondary">Cancel</button><button type="submit">Save</button></div>
+    </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<form id="csrf" hidden>@Html.AntiForgeryToken()</form>

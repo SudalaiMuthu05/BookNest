@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "BookNest (API + MVC)",
+    "Projects": [
+      { "Path": "BookNest.API\\BookNest.API.csproj", "Action": "Start" },
+      { "Path": "BookNest.MVC\\BookNest.MVC.csproj", "Action": "Start" }
+    ]
+  },
+  {
+    "Name": "BookNest with notifications",
+    "Projects": [
+      { "Path": "BookNest.API\\BookNest.API.csproj", "Action": "Start" },
+      { "Path": "BookNest.MVC\\BookNest.MVC.csproj", "Action": "Start" },
+      { "Path": "BookNest.NotificationWorker\\BookNest.NotificationWorker.csproj", "Action": "Start" }
+    ]
+  }
+]

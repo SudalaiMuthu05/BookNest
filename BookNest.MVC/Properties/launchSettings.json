@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "BookNest.MVC": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ENVIRONMENT": "Development"
+      },
+      "launchBrowser": true,
+      "launchUrl": "",
+      "applicationUrl": "https://localhost:7240"
+    }
+  }
+}
